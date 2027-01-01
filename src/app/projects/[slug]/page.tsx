@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CommitGate } from "@/components/commit-gate";
+import { Illustration } from "@/components/project-visual";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { JsonLd, personId, sharing } from "@/lib/seo";
@@ -89,10 +89,10 @@ export default async function ProjectPage({ params }: Props) {
               <figcaption>{caption}</figcaption>
             </figure>
           ))}
-          {project.screenshots.length === 0 && (
+          {project.illustration && (
             <figure>
-              <CommitGate />
-              <figcaption>An example of the approval step. Nothing is committed until a person answers.</figcaption>
+              <Illustration name={project.illustration.name} />
+              <figcaption>{project.illustration.caption}</figcaption>
             </figure>
           )}
         </section>
@@ -117,6 +117,17 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </ul>
         </section>
+
+        {project.limits && (
+          <section className="split">
+            <h2>Limits</h2>
+            <ul>
+              {project.limits.map((text) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="split">
           <h2>Other projects</h2>
