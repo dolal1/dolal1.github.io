@@ -1,0 +1,576 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --band: #f1f3f7;
+  --fg: #14161b;
+  --muted: #59606d;
+  --line: #dce0e8;
+  --accent: #2346e0;
+  --on-accent: #ffffff;
+  --card: #ffffff;
+  /* Behind the project pictures */
+  --stage: #dfe5f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101216;
+    --band: #181b21;
+    --fg: #eceef2;
+    --muted: #a2a9b6;
+    --line: #2b303a;
+    --accent: #93a8ff;
+    --on-accent: #101216;
+    --card: #181b21;
+    --stage: #232a3d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 18px/1.6 var(--font-text), system-ui, sans-serif;
+}
+
+.wrap {
+  width: min(1120px, 100% - 48px);
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6.4vw, 4.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+p + p {
+  margin-top: 16px;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li + li {
+  margin-top: 8px;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+section.wrap,
+.wrap > section,
+.band {
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+.wrap > section + section {
+  padding-top: 0;
+}
+
+.meta {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* Top bar */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--band);
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 68px;
+}
+
+.top a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.top a:hover {
+  color: var(--accent);
+}
+
+.top .name {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 650;
+}
+
+.top nav {
+  display: flex;
+  gap: 28px;
+}
+
+/* Shaded areas */
+
+.hero,
+.project-hero,
+.contact {
+  background: var(--band);
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 340px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  padding-block: clamp(40px, 6vw, 80px) clamp(56px, 8vw, 104px);
+}
+
+.role {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.intro {
+  max-width: 36em;
+  margin-top: 16px;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 14px 14px 0 var(--accent);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.button {
+  padding: 12px 22px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.button.quiet {
+  background: none;
+  border-color: var(--muted);
+  color: var(--fg);
+}
+
+.button.quiet:hover {
+  background: none;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.project-hero .wrap {
+  padding-block: 32px clamp(48px, 7vw, 80px);
+}
+
+.project-hero .wrap > a {
+  color: var(--muted);
+}
+
+.project-hero h1 {
+  max-width: 15em;
+  margin-top: 36px;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+}
+
+/* Project cards: the first one is wide, the rest sit in pairs */
+
+.projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: border-color 0.15s;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card:first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+}
+
+.visual {
+  align-self: stretch;
+  height: 300px;
+  overflow: hidden;
+  background: var(--stage);
+  padding: 28px 28px 0;
+}
+
+.card:first-child .visual {
+  height: 400px;
+}
+
+.visual img,
+.visual .terminal {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px 10px 0 0;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.body {
+  padding: 26px 28px 30px;
+}
+
+.card:first-child .body {
+  padding: 32px 40px;
+}
+
+.card:first-child h3 {
+  font-size: 1.8rem;
+}
+
+.card h3 a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.card:hover h3 a {
+  color: var(--accent);
+}
+
+/* The title link covers the card, so all of it can be clicked. */
+.card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card h3 + p {
+  margin-top: 12px;
+}
+
+.others {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 52px;
+  margin-top: 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.others li {
+  margin: 0;
+}
+
+.others a {
+  font-weight: 650;
+}
+
+/* Two columns: a short label and its content */
+
+.split {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 42em);
+  gap: 12px 56px;
+}
+
+.band {
+  background: var(--band);
+}
+
+.job {
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.dates {
+  font-weight: 650;
+}
+
+.dates + .meta {
+  margin-top: 4px;
+}
+
+.company {
+  margin: 6px 0 14px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+h2 + dl {
+  margin-top: 28px;
+}
+
+.skill {
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+
+dt {
+  font-weight: 650;
+}
+
+/* Project pages */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 48px;
+  padding-block: 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.shots {
+  display: grid;
+  gap: 36px;
+}
+
+.shots img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.decisions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 56px;
+  margin-top: 32px;
+}
+
+.decisions p {
+  margin-top: 10px;
+}
+
+.terminal {
+  overflow: auto;
+  background: #14161b;
+  color: #b3bac8;
+  padding: 22px 24px;
+  border-radius: 14px;
+}
+
+.terminal pre {
+  margin: 0;
+  font: 0.84rem/1.6 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+.visual .terminal {
+  overflow: hidden;
+}
+
+.terminal b {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.terminal i {
+  display: inline-block;
+  width: 9px;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: #93a8ff;
+}
+
+/* Contact */
+
+.contact .wrap {
+  padding-block: clamp(56px, 8vw, 88px) 32px;
+}
+
+.contact a {
+  color: var(--fg);
+}
+
+.contact a:hover {
+  color: var(--accent);
+}
+
+.contact .email {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.3rem, 4vw, 2.2rem);
+  color: var(--accent);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  margin: 0;
+}
+
+.small {
+  margin-top: 56px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+main.wrap {
+  padding-block: 96px;
+}
+
+@media (max-width: 800px) {
+  .hero .wrap,
+  .projects,
+  .card:first-child,
+  .others,
+  .split,
+  .facts,
+  .decisions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    order: -1;
+    width: 180px;
+    border-radius: 22px;
+    box-shadow: 9px 9px 0 var(--accent);
+  }
+
+  .visual,
+  .card:first-child .visual {
+    height: 230px;
+    padding: 20px 20px 0;
+  }
+
+  /* Keep the approval question in view when the terminal is cropped. */
+  .visual .terminal {
+    display: flex;
+    align-items: flex-end;
+    padding: 14px 16px;
+  }
+
+  .visual .terminal pre {
+    font-size: 0.68rem;
+  }
+
+  .body,
+  .card:first-child .body {
+    padding: 24px;
+  }
+
+  .card:first-child h3 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .top .name {
+    display: none;
+  }
+
+  .top nav {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
