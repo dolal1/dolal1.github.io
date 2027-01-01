@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   description: site.description,
   alternates: { canonical: "./" },
   ...sharing(shareImage, `${site.name}, ${site.role} in ${site.location}`),
+  // Proves to Google Search Console that the site is mine. Removing it loses access there.
+  verification: { google: "nXSHXLromYE2bW2-OL9o6vcOXh-0uV7EPDhDQNM40fU" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
