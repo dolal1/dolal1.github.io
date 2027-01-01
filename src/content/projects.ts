@@ -4,6 +4,7 @@ import libraryDesk from "./screenshots/library-desk.webp";
 import pharmacyBookings from "./screenshots/pharmacy-bookings.webp";
 import pharmacyForm from "./screenshots/pharmacy-form.webp";
 import pharmacyHome from "./screenshots/pharmacy-home.webp";
+import fareShare from "./share/kampala-fare-study.jpg";
 import libraryShare from "./share/myweblib3.jpg";
 import setupShare from "./share/project-setup-scripts.jpg";
 import pharmacyShare from "./share/treasure-pharmacy.jpg";
@@ -24,7 +25,11 @@ export type Project = {
   background: string[];
   decisions: { title: string; text: string }[];
   testing: string[];
+  /** What the work can't show. */
+  limits?: string[];
   screenshots: { image: StaticImageData; alt: string; caption: string }[];
+  /** A drawing to use when there are no screenshots. */
+  illustration?: { name: "commit-gate" | "quote-log"; caption: string };
 };
 
 export const projects: Project[] = [
@@ -117,6 +122,10 @@ export const projects: Project[] = [
       "The commit approval script has its own tests, and the shell scripts are checked with ShellCheck.",
     ],
     screenshots: [],
+    illustration: {
+      name: "commit-gate",
+      caption: "An example of the approval step. Nothing is committed until a person answers.",
+    },
   },
   {
     slug: "treasure-pharmacy",
@@ -172,6 +181,55 @@ export const projects: Project[] = [
         caption: "The booking queue in the back office, with made-up clients.",
       },
     ],
+  },
+  {
+    slug: "kampala-fare-study",
+    name: "kampala-fare-study",
+    tagline: "Comparing SafeBoda, Bolt and Faras fares in Kampala",
+    searchTitle: "SafeBoda, Bolt and Faras fares",
+    shareImage: fareShare,
+    stack: ["Python", "pandas", "Matplotlib"],
+    summary:
+      "A study of what SafeBoda, Bolt and Faras quote for the same boda trip at the same moment, and how long each says a rider will take to arrive.",
+    repo: "https://github.com/dolal1/kampala-fare-study",
+    status: "The method and analysis code are ready. No fares have been collected yet, so there are no results.",
+    background: [
+      "Uber stopped operating in Uganda on 2 September 2026. I wanted to know how the remaining apps compare on price and waiting time, using quotes collected the same way for each one.",
+      "The study asks three questions: how fares per kilometre differ and whether the gap changes at peak hours, which routes each app is cheaper or dearer on, and whether paying more gets you picked up sooner.",
+    ],
+    decisions: [
+      {
+        title: "Quotes, not completed trips",
+        text: "Each app shows a fare and a pickup time before you confirm. Recording those means no trip has to be taken, so the same route can be checked many times.",
+      },
+      {
+        title: "All three apps within two minutes",
+        text: "Fares can change from one moment to the next. Each observation opens all three apps within two minutes, with the same pickup point and destination.",
+      },
+      {
+        title: "Fixed routes, four times of day",
+        text: "The plan is 5 to 8 routes, each checked in the morning peak, at midday, in the evening peak and at night. The target is at least 60 quotes over three to four days.",
+      },
+      {
+        title: "Compared with the cheapest rival",
+        text: "For each route, the analysis compares an app's median fare with the cheapest of the other two. That shows where each app costs more, which one city-wide average would hide.",
+      },
+    ],
+    testing: [
+      "The analysis runs on made-up quotes to check the tables and charts. Those outputs are labelled as sample data and kept in a separate folder.",
+      "It stops with a message if a route has no distance or an app's name is misspelt.",
+    ],
+    limits: [
+      "A quote can differ from the final fare.",
+      "Using one phone and one account per app means personal pricing and promotions can't be ruled out.",
+      "A few routes over a few days can't describe the whole city.",
+      "This is independent work. It isn't affiliated with SafeBoda, Bolt or Faras.",
+    ],
+    screenshots: [],
+    illustration: {
+      name: "quote-log",
+      caption: "What gets recorded each time. It's blank because no fares have been collected yet.",
+    },
   },
 ];
 

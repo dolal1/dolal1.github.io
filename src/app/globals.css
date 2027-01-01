@@ -249,7 +249,7 @@ section.wrap,
   font-size: clamp(2.2rem, 5vw, 3.8rem);
 }
 
-/* Project cards: the first one is wide, the rest sit in pairs */
+/* Project cards: the first one is wide, the rest sit in pairs, and a leftover last one is wide too */
 
 .projects {
   display: grid;
@@ -273,7 +273,7 @@ section.wrap,
   border-color: var(--accent);
 }
 
-.card:first-child {
+.card:is(:first-child, :last-child:nth-child(even)) {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1.35fr 1fr;
@@ -288,7 +288,7 @@ section.wrap,
   padding: 28px 28px 0;
 }
 
-.card:first-child .visual {
+.card:is(:first-child, :last-child:nth-child(even)) .visual {
   height: 400px;
 }
 
@@ -305,11 +305,11 @@ section.wrap,
   padding: 26px 28px 30px;
 }
 
-.card:first-child .body {
+.card:is(:first-child, :last-child:nth-child(even)) .body {
   padding: 32px 40px;
 }
 
-.card:first-child h3 {
+.card:is(:first-child, :last-child:nth-child(even)) h3 {
   font-size: 1.8rem;
 }
 
@@ -455,6 +455,58 @@ figcaption {
   overflow: hidden;
 }
 
+.quote-log {
+  padding: 24px 28px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #14161b;
+}
+
+.shots .quote-log {
+  border: 1px solid var(--line);
+}
+
+.visual .quote-log {
+  height: 100%;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+}
+
+.quote-log p {
+  font-weight: 700;
+}
+
+.quote-log table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.quote-log th {
+  color: #59606d;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.quote-log th,
+.quote-log td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid #dce0e8;
+}
+
+.quote-log tr:last-child td {
+  border-bottom: 0;
+}
+
+.quote-log i {
+  display: block;
+  width: 80%;
+  height: 26px;
+  border: 1px dashed #8a93a6;
+  border-radius: 6px;
+}
+
 .terminal b {
   color: #ffffff;
   font-weight: 600;
@@ -516,7 +568,7 @@ main.wrap {
 @media (max-width: 800px) {
   .hero .wrap,
   .projects,
-  .card:first-child,
+  .card:is(:first-child, :last-child:nth-child(even)),
   .others,
   .split,
   .facts,
@@ -532,7 +584,7 @@ main.wrap {
   }
 
   .visual,
-  .card:first-child .visual {
+  .card:is(:first-child, :last-child:nth-child(even)) .visual {
     height: 230px;
     padding: 20px 20px 0;
   }
@@ -549,11 +601,11 @@ main.wrap {
   }
 
   .body,
-  .card:first-child .body {
+  .card:is(:first-child, :last-child:nth-child(even)) .body {
     padding: 24px;
   }
 
-  .card:first-child h3 {
+  .card:is(:first-child, :last-child:nth-child(even)) h3 {
     font-size: 1.3rem;
   }
 }
