@@ -4,10 +4,31 @@ import { ProjectVisual } from "@/components/project-visual";
 import photo from "@/content/photo.jpg";
 import { otherProjects, projects } from "@/content/projects";
 import { about, education, jobs, site, skills } from "@/content/site";
+import { JsonLd, personId } from "@/lib/seo";
+
+const profile = {
+  "@type": "ProfilePage",
+  url: site.url,
+  mainEntity: {
+    "@type": "Person",
+    "@id": personId,
+    name: site.name,
+    alternateName: site.alternateName,
+    jobTitle: site.role,
+    description: site.intro,
+    url: site.url,
+    image: site.url + photo.src,
+    address: { "@type": "PostalAddress", addressLocality: "Kampala", addressCountry: "UG" },
+    worksFor: { "@type": "Organization", name: "Centro Access" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Makerere University" },
+    sameAs: [site.github, site.linkedin],
+  },
+};
 
 export default function Home() {
   return (
     <main>
+      <JsonLd data={profile} />
       <section className="hero">
         <div className="wrap">
           <div>

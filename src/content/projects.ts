@@ -4,11 +4,18 @@ import libraryDesk from "./screenshots/library-desk.webp";
 import pharmacyBookings from "./screenshots/pharmacy-bookings.webp";
 import pharmacyForm from "./screenshots/pharmacy-form.webp";
 import pharmacyHome from "./screenshots/pharmacy-home.webp";
+import libraryShare from "./share/myweblib3.jpg";
+import setupShare from "./share/project-setup-scripts.jpg";
+import pharmacyShare from "./share/treasure-pharmacy.jpg";
 
 export type Project = {
   slug: string;
   name: string;
   tagline: string;
+  /** Short title for browser tabs and search results, up to about 35 characters. */
+  searchTitle: string;
+  /** 1200×630 picture shown when the page is shared. */
+  shareImage: StaticImageData;
   stack: string[];
   /** Shown on the home page and in search results. */
   summary: string;
@@ -25,6 +32,8 @@ export const projects: Project[] = [
     slug: "myweblib3",
     name: "myweblib3",
     tagline: "A library system with plain-English search",
+    searchTitle: "Library system with AI search",
+    shareImage: libraryShare,
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Claude API"],
     summary:
       "A library catalogue and lending system. Members can search in plain English, and every failure falls back to ordinary keyword search.",
@@ -74,6 +83,8 @@ export const projects: Project[] = [
     slug: "project-setup-scripts",
     name: "project-setup-scripts",
     tagline: "New projects that start with tests, CI and guardrails",
+    searchTitle: "Project setup scripts",
+    shareImage: setupShare,
     stack: ["Bash", "Docker", "GitHub Actions", "Laravel", "Django", "Node.js"],
     summary:
       "Scripts that create Laravel, Django and Node.js projects with tests and CI in place, and stop AI agents from committing without approval.",
@@ -111,6 +122,8 @@ export const projects: Project[] = [
     slug: "treasure-pharmacy",
     name: "treasure-pharmacy",
     tagline: "Clinic bookings for a Kampala pharmacy",
+    searchTitle: "Clinic booking system",
+    shareImage: pharmacyShare,
     stack: ["Django", "Django REST Framework", "PostgreSQL", "React", "TypeScript", "Docker"],
     summary:
       "A booking site for a Kampala pharmacy. Each booking becomes a branded PDF form, emailed to staff.",

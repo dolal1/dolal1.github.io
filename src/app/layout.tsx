@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import shareImage from "@/content/share/home.jpg";
 import { site } from "@/content/site";
+import { sharing } from "@/lib/seo";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
   title: { default: `${site.name} · Full-Stack Engineer`, template: `%s · ${site.name}` },
   description: site.description,
   alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: site.name, locale: "en_GB", url: "./" },
+  ...sharing(shareImage, `${site.name}, ${site.role} in ${site.location}`),
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

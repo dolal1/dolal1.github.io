@@ -2,6 +2,8 @@ export const site = {
   // The address the site is served from. Change it here when the site moves.
   url: "https://dolal1.github.io",
   name: "Olal David Holifield",
+  /** Another name people may search for. Only search engines see it. */
+  alternateName: "David Olal",
   role: "Full-stack engineer and technical lead",
   location: "Kampala, Uganda",
   intro: "I build web and mobile applications, mostly for fintech and field-operations companies, and keep them running once they're live.",

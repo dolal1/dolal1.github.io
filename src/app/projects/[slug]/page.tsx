@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommitGate } from "@/components/commit-gate";
 import { projects } from "@/content/projects";
+import { site } from "@/content/site";
+import { JsonLd, personId, sharing } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,7 +20,11 @@ async function getProject(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProject(params);
-  return { title: `${project.name}: ${project.tagline}`, description: project.summary };
+  return {
+    title: project.searchTitle,
+    description: project.summary,
+    ...sharing(project.shareImage, `${project.tagline}, by ${site.name}`),
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -27,6 +33,16 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main>
+      <JsonLd
+        data={{
+          "@type": "SoftwareSourceCode",
+          name: project.name,
+          description: project.summary,
+          url: `${site.url}/projects/${project.slug}`,
+          codeRepository: project.repo,
+          author: { "@type": "Person", "@id": personId, name: site.name, url: site.url },
+        }}
+      />
       <header className="project-hero">
         <div className="wrap">
           <Link href="/#projects">← All projects</Link>
