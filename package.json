@@ -5,7 +5,7 @@
     "dev": "next dev",
     "build": "next build",
     "preview": "npx --yes serve@14 out",
-    "check": "tsc --noEmit && eslint ."
+    "check": "next typegen && tsc --noEmit && eslint ."
   },
   "dependencies": {
     "next": "^16.5.3",

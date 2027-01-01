@@ -13,4 +13,4 @@ npm run preview  # serves out/
 - Text about me is in `src/content/site.ts`, and the projects are in `src/content/projects.ts`. Adding a project there creates its page.
 - The photo is `src/content/photo.jpg`. Use a square picture, at least 800×800.
 - The site's address is `url` in `src/content/site.ts`. Change it when the site moves.
-- `index.html` is the earlier one-page version. GitHub Pages still serves it from `main`, so keep it until the new site is live.
+- Merging to `main` publishes the site to https://dolal1.github.io through GitHub Actions (`.github/workflows/pages.yml`). Pull requests are checked and built, but not published.
